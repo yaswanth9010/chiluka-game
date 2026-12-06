@@ -258,7 +258,7 @@ const PRAISE=["శభాష్!","భలే!","అద్భుతం!","సూ�
 const TRY=["పర్వాలేదు, మళ్ళీ ప్రయత్నించు!","అయ్యో! దగ్గరలో ఉన్నావ్!","నేర్చుకుంటున్నాం కదా!"];
 let G=null;
 function menu(){G=null;showBest();
- app.innerHTML=`<div class="hello"><div><h2>నమస్కారం పిల్లలూ! 🎉</h2><p style="color:var(--green);font-weight:800">కొత్త వెర్షన్ వచ్చింది!</p><p>నేను చిలుక టీచర్ని. ఒక ఆట ఎంచుకో, నక్షత్రాలు గెలుచుకో!</p></div>${bird("hb")}</div>
+ app.innerHTML=`<div class="hello"><div><h2>నమస్కారం పిల్లలూ!</h2><p>నేను చిలుక టీచర్ని. ఒక ఆట ఎంచుకో, నక్షత్రాలు గెలుచుకో!</p></div>${bird("hb")}</div>
  <button class="bookbtn" id="book"><span class="big">📒</span><span><b>నా స్టిక్కర్ పుస్తకం · ${gotN()}/${STICKERS.length}</b><span class="d">${gotN()>=STICKERS.length?"అన్ని స్టిక్కర్లు వచ్చేశాయి! 🏆":`ఇంకా ${toNext()} ⭐ గెలిస్తే కొత్త స్టిక్కర్!`}${streakNow()?` · 🔥 వరుసగా ${streakNow()} రోజులు`:""}</span></span></button>
  <div class="modes">
  <button class="mode m1" data-m="let"><span class="big">అ ఆ</span><b>అక్షరాల ఆట</b><span class="d">బొమ్మ చూసి మొదటి అక్షరం చెప్పు</span><small>${stars("let")}</small></button>
