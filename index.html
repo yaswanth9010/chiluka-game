@@ -37,6 +37,8 @@ main{max-width:980px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,14px) 48
 .mode span.d{font-size:16px;opacity:.85}
 .mode small{display:block;margin-top:8px;font-size:15px;color:var(--green);font-weight:700}
 .m1{background:light-dark(#ffd9de,#5a1e26)}.m2{background:light-dark(#d6f5dc,#173d22)}.m3{background:light-dark(#d9e8ff,#16294a)}.m4{background:light-dark(#ffe6c4,#4d3210)}
+.m9{background:light-dark(#e2f0ff,#14304d)}.m10{background:light-dark(#e8ffd6,#25401a)}.m11{background:light-dark(#ffe0f0,#4d1a35)}
+.sec{margin:26px 0 12px;font-size:clamp(22px,4vw,30px);line-height:1.2}
 .m5{background:light-dark(#f0dcff,#3a1f52)}.m6{background:light-dark(#d4f3ef,#123d38)}.m7{background:light-dark(#fff3b8,#4a4010)}.m8{background:light-dark(#ffdcc8,#52261a)}
 .sw{display:inline-block;width:min(46vw,170px);aspect-ratio:1;border-radius:50%;border:5px solid var(--line);box-shadow:0 6px 0 var(--line);vertical-align:middle}
 .pic .op{font-family:inherit;font-weight:800;color:var(--red);padding:0 4px}
@@ -206,7 +208,21 @@ function mathQ(){const it=pick(ITEMS),add=Math.random()<.55;let a,b,c;
  const html=add?`${g(a)}<b class="op">+</b>${g(b)}`:`<span class="grp">${Array(a).fill(0).map((_,k)=>k<a-b?`<span>${it}</span>`:`<span class="gone"><i>${it}</i></span>`).join("")}</span>`;
  const ans=String(c),near=[];for(let d=1;near.length<3;d++){if(c-d>=0&&near.length<3)near.push(String(c-d));if(c+d<=12&&near.length<3)near.push(String(c+d))}
  return{q:add?`${a} + ${b} = ? కలిపితే ఎన్ని అవుతాయి?`:`${a} − ${b} = ? ${b} పోతే ఎన్ని మిగులుతాయి?`,html,ans,opts:shuffle([ans,...near]),fact:`${a} ${add?"+":"−"} ${b} = ${c} (${c?NUMS[c-1]:"సున్నా"}) 👏`,speak:c?NUMS[c-1]:"సున్నా"}}
+// ---------- English ----------
+// [picture, English word, Telugu meaning]
+const ABC=[["🍎","Apple","ఆపిల్"],["⚽","Ball","బంతి"],["🐈","Cat","పిల్లి"],["🐕","Dog","కుక్క"],["🐘","Elephant","ఏనుగు"],["🐟","Fish","చేప"],["🍇","Grapes","ద్రాక్ష"],["🏠","House","ఇల్లు"],["🍦","Ice cream","ఐస్ క్రీమ్"],["🧃","Juice","జ్యూస్"],["🪁","Kite","గాలిపటం"],["🦁","Lion","సింహం"],["🥭","Mango","మామిడి పండు"],["👃","Nose","ముక్కు"],["🍊","Orange","నారింజ"],["🦜","Parrot","చిలుక"],["👸","Queen","రాణి"],["🐰","Rabbit","కుందేలు"],["☀️","Sun","సూర్యుడు"],["🐯","Tiger","పులి"],["☂️","Umbrella","గొడుగు"],["🚐","Van","వ్యాన్"],["⌚","Watch","గడియారం"],["🦓","Zebra","జీబ్రా"],["🐄","Cow","ఆవు"],["🦆","Duck","బాతు"],["🐸","Frog","కప్ప"],["🌙","Moon","చంద్రుడు"],["⭐","Star","నక్షత్రం"],["🌳","Tree","చెట్టు"],["🚌","Bus","బస్సు"],["🍌","Banana","అరటి పండు"],["🐒","Monkey","కోతి"],["🥚","Egg","గుడ్డు"],["🐴","Horse","గుర్రం"],["🐭","Rat","ఎలుక"],["🌹","Rose","గులాబీ"],["🐍","Snake","పాము"]];
+const AZ="ABCDEFGHIJKLMNOPQRSTUVWZ".split("");
+// [picture, Telugu word, English word]
+const EWORDS=[["🐄","ఆవు","Cow"],["🐕","కుక్క","Dog"],["🐈","పిల్లి","Cat"],["🐘","ఏనుగు","Elephant"],["🐒","కోతి","Monkey"],["🐟","చేప","Fish"],["🦜","చిలుక","Parrot"],["🐍","పాము","Snake"],["🐸","కప్ప","Frog"],["🐓","కోడి","Hen"],["🐴","గుర్రం","Horse"],["🦁","సింహం","Lion"],["🐯","పులి","Tiger"],["🐭","ఎలుక","Rat"],["🦆","బాతు","Duck"],["🏠","ఇల్లు","House"],["🌳","చెట్టు","Tree"],["🌸","పువ్వు","Flower"],["🍌","అరటి పండు","Banana"],["🥭","మామిడి పండు","Mango"],["🥛","పాలు","Milk"],["💧","నీళ్ళు","Water"],["🍚","అన్నం","Rice"],["☀️","సూర్యుడు","Sun"],["🌙","చంద్రుడు","Moon"],["⭐","నక్షత్రం","Star"],["🌧️","వాన","Rain"],["📖","పుస్తకం","Book"],["🚪","తలుపు","Door"],["🪑","కుర్చీ","Chair"],["👁️","కన్ను","Eye"],["👂","చెవి","Ear"],["👃","ముక్కు","Nose"],["✋","చేయి","Hand"],["🦶","పాదం","Foot"],["🍎","ఆపిల్ పండు","Apple"],["🥚","గుడ్డు","Egg"],["🔥","నిప్పు","Fire"]];
+const ENUMS=["One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"];
+const ECOLORS=["Red","Yellow","Green","Blue","Orange","Purple","Black","White","Brown","Pink"];   // same order as COLORS
 const MODES={
+ eabc:{t:"ABC ఆట",n:10,en:true,make(){const [e,w,t]=pick(ABC),l=w[0];return{q:"ఈ బొమ్మ English పేరు ఏ letter తో మొదలవుతుంది?",pic:e,ans:l,opts:mix(l,AZ,4),fact:`${l} for ${w} — ${t}`,speak:`${l} for ${w}`,lang:"en"}}},
+ eword:{t:"English పదాలు",n:10,en:true,make(){const [e,te,en]=pick(EWORDS);return{q:`"${te}" ని English లో ఏమంటారు?`,pic:e,ans:en,opts:mix(en,EWORDS.map(x=>x[2]),4),fact:`${te} = ${en}`,speak:en,lang:"en"}}},
+ enum:{t:"English అంకెలు-రంగులు",n:10,en:true,make(){
+  if(Math.random()<.5){const n=1+Math.floor(Math.random()*10),it=pick(ITEMS);return{q:"ఎన్ని ఉన్నాయి? English లో చెప్పు!",count:Array(n).fill(it),ans:ENUMS[n-1],opts:mix(ENUMS[n-1],ENUMS,4),fact:`${n} = ${ENUMS[n-1]} = ${NUMS[n-1]}`,speak:ENUMS[n-1],lang:"en"}}
+  const i=Math.floor(Math.random()*COLORS.length),[te,hex]=COLORS[i],en=ECOLORS[i];
+  return{q:"ఈ రంగును English లో ఏమంటారు?",html:`<span class="sw" style="background:${hex}" aria-label="${en}"></span>`,ans:en,opts:mix(en,ECOLORS,4),fact:`${te} = ${en} 🎨`,speak:en,lang:"en"}}},
  let:{t:"అక్షరాల ఆట",n:10,make(){const [e,w,l]=pick(LETTERS);return{q:"ఈ బొమ్మ పేరు ఏ అక్షరంతో మొదలవుతుంది?",pic:e,ans:l,opts:mix(l,POOL,4),fact:`${e} ఇది "${w}" — "${l}" తో మొదలవుతుంది.`,speak:w}}},
  num:{t:"అంకెల ఆట",n:10,make(){const n=1+Math.floor(Math.random()*10),it=pick(ITEMS);return{q:"ఇక్కడ ఎన్ని ఉన్నాయి? లెక్కపెట్టు!",count:Array(n).fill(it),ans:NUMS[n-1],opts:mix(NUMS[n-1],NUMS,4),fact:`${n} = ${NUMS[n-1]} 👏`,speak:NUMS[n-1]}}},
  word:{t:"పదాల ఆట",n:10,make(){const [e,w,o]=pick(WORDS);return{q:"ఈ బొమ్మకు సరైన తెలుగు పదం ఏది?",pic:e,ans:w,opts:shuffle(o.slice()),fact:`సరైన పదం: ${w}`,speak:w}}},
@@ -244,7 +260,10 @@ function award(earned){let bonus=0;const before=gotN();
  if(book.last!==dayKey()){bonus=1;book.streak=book.last===yesterday()?book.streak+1:1;book.last=dayKey()}
  book.stars+=earned+bonus;saveBook();return{bonus,fresh:STICKERS.slice(before,gotN())}}
 // voice (works only if device has a Telugu voice)
-function say(t){try{if(window.AndroidVoice&&AndroidVoice.speak(t))return}catch(e){}try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="te-IN";u.rate=.85;const v=s.getVoices().find(v=>/^te/i.test(v.lang));if(v)u.voice=v;s.speak(u)}catch(e){}}
+// lang "en": English words with an English voice in the browser (the app reads them with the phone's voice)
+function web(t,lang){const s=window.speechSynthesis;if(!s)return false;const v=s.getVoices().find(v=>lang==="en"?/^en-(IN|GB|US)/i.test(v.lang):/^te/i.test(v.lang));if(lang==="en"&&!v)return false;
+ s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang==="en"?"en-IN":"te-IN";u.rate=.85;if(v)u.voice=v;s.speak(u);return true}
+function say(t,lang){try{if(lang==="en"&&web(t,lang))return}catch(e){}try{if(window.AndroidVoice&&AndroidVoice.speak(t))return}catch(e){}try{web(t,"te")}catch(e){}}
 // sounds
 let ac;function tone(fs,d=.12){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.18,ac.currentTime+i*d);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+i*d+d*1.6);o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*d);o.stop(ac.currentTime+i*d+d*1.8)})}catch(e){}}
 // confetti
@@ -269,6 +288,12 @@ function menu(){G=null;showBest();
  <button class="mode m6" data-m="ani"><span class="big">🐘🐄</span><b>జంతువుల ఆట</b><span class="d">ఎక్కడ ఉంటాయి, ఎలా అరుస్తాయి?</span><small>${stars("ani")}</small></button>
  <button class="mode m7" data-m="math"><span class="big">2+3</span><b>లెక్కల ఆట</b><span class="d">బొమ్మలతో కూడికలు, తీసివేతలు</span><small>${stars("math")}</small></button>
  <button class="mode m8" data-m="cal"><span class="big">📅</span><b>వారాలు-నెలలు</b><span class="d">రోజులు, తెలుగు నెలలు, ఋతువులు</span><small>${stars("cal")}</small></button>
+ </div>
+ <h3 class="sec">English నేర్చుకుందాం 🔤</h3>
+ <div class="modes">
+ <button class="mode m9" data-m="eabc"><span class="big">A B C</span><b>ABC ఆట</b><span class="d">బొమ్మ చూసి English letter చెప్పు</span><small>${stars("eabc")}</small></button>
+ <button class="mode m10" data-m="eword"><span class="big">Cat</span><b>English పదాలు</b><span class="d">తెలుగు పదానికి English పదం</span><small>${stars("eword")}</small></button>
+ <button class="mode m11" data-m="enum"><span class="big">One 🎨</span><b>English అంకెలు-రంగులు</b><span class="d">One, Two… Red, Blue…</span><small>${stars("enum")}</small></button>
  </div>`;
  app.querySelectorAll(".mode").forEach(b=>b.onclick=()=>{tone([523,659]);start(b.dataset.m)});
  $("#book").onclick=()=>{tone([523,659]);bookView()}}
@@ -289,7 +314,7 @@ function ask(){const M=MODES[G.m];let Q,tries=0;do{Q=M.make();tries++}while(G.se
  $("#home").onclick=menu;$("#say").onclick=()=>say(Q.q);
  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(b))}
 function answer(b){if(G.done)return;const Q=G.Q,ok=b.textContent===Q.ans,fb=$("#fb");
- if(ok){G.done=true;G.score++;b.classList.add("ok");tone([523,659,784,1047],.09);confetti(40);say(Q.speak);
+ if(ok){G.done=true;G.score++;b.classList.add("ok");tone([523,659,784,1047],.09);confetti(40);say(Q.speak,Q.lang);
   app.querySelectorAll(".opt").forEach(x=>x.disabled=true);
   fb.innerHTML=`<div>✅ ${pick(PRAISE)} ${esc(Q.fact)}</div><button class="next" id="nx">తరువాత →</button>`;$("#nx").onclick=nextQ;$("#nx").focus()}
  else{b.classList.add("no");b.disabled=true;tone([220,180],.15);
@@ -312,8 +337,8 @@ function result(){const M=MODES[G.m],s=G.score,n=M.n,newBest=s>(best[G.m]||0);if
 window.appBack=()=>{if(!G)return false;menu();return true};
 // the Android app asks this before switching to a newly downloaded version (only on the menu / sticker book)
 window.appIdle=()=>!G||!!G.book;
-// #play-let, #play-num, #play-word, #play-st, #play-col, #play-ani, #play-math, #play-cal open that game straight away
-const hm=/^#play-(let|num|word|st|col|ani|math|cal)$/.exec(location.hash);
+// #play-let, #play-num, #play-word, #play-st, #play-col, #play-ani, #play-math, #play-cal, #play-eabc, #play-eword, #play-enum open that game straight away
+const hm=/^#play-(let|num|word|st|col|ani|math|cal|eabc|eword|enum)$/.exec(location.hash);
 if(hm){showBest();start(hm[1])}else if(location.hash==="#book"){showBest();bookView()}else menu();
 }
 </script>
