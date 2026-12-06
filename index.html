@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>చిలుక బడి ఆట</title>
+<style>
+/* VOICE: warm, playful, loud colours — a village fair for kids of AP & Telangana
+   IDEA: a festival muggu board where a parrot (చిలుక) teacher asks the questions
+   PICTURE: the game board itself, with the parrot mascot drawn in SVG beside the question
+   COLOUR and TYPE: turmeric yellow ground, kumkum red, mango-leaf green; Baloo Tammudu 2
+   LAYOUT: title strip, then the board fills the screen; menu cards → play → result */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffcf3f,#2a1a07);--card:light-dark(#fffaf0,#3b260d);--ink:light-dark(#2b1600,#ffefcf);
+--red:light-dark(#c8102e,#ff5a6e);--green:light-dark(#1f7a35,#5fd17b);--blue:light-dark(#1c5fb8,#78b4ff);
+--soft:light-dark(#ffe9a8,#4a3214);--line:light-dark(#2b1600,#000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Baloo Tammudu 2","Noto Sans Telugu","Gautami",sans-serif;overflow-x:clip;min-height:100vh;
+background-image:radial-gradient(circle at 20px 20px,light-dark(#ffffff55,#ffffff10) 3px,transparent 4px);background-size:40px 40px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(4vw,14px);background:var(--red);color:#fff;border-bottom:6px solid var(--line)}
+header h1{margin:0;font-size:clamp(26px,5vw,40px);line-height:1.05;font-weight:800}
+header .st{font-size:17px;background:#0003;padding:4px 14px;border-radius:99px;white-space:nowrap}
+main{max-width:980px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,14px) 48px}
+.board{background:var(--card);border:5px solid var(--line);border-radius:28px;box-shadow:0 10px 0 var(--line);padding:clamp(16px,3vw,32px);position:relative}
+.board::before{content:"";position:absolute;inset:10px;border:3px dashed var(--red);border-radius:20px;pointer-events:none;opacity:.5}
+.hello{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:16px;align-items:center;margin-bottom:22px}
+.hello h2{margin:0 0 6px;font-size:clamp(28px,5vw,44px);line-height:1.1;text-wrap:balance}
+.hello p{margin:0;font-size:19px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px}
+.mode{border:4px solid var(--line);border-radius:22px;padding:18px;text-align:left;background:var(--soft);box-shadow:0 6px 0 var(--line);transition:transform .12s}
+.mode:hover{transform:translateY(-3px)}.mode:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.mode .big{font-size:54px;line-height:1;display:block;margin-bottom:6px}
+.mode b{font-size:26px;display:block;line-height:1.2}
+.mode span.d{font-size:16px;opacity:.85}
+.mode small{display:block;margin-top:8px;font-size:15px;color:var(--green);font-weight:700}
+.m1{background:light-dark(#ffd9de,#5a1e26)}.m2{background:light-dark(#d6f5dc,#173d22)}.m3{background:light-dark(#d9e8ff,#16294a)}.m4{background:light-dark(#ffe6c4,#4d3210)}
+.m5{background:light-dark(#f0dcff,#3a1f52)}.m6{background:light-dark(#d4f3ef,#123d38)}.m7{background:light-dark(#fff3b8,#4a4010)}.m8{background:light-dark(#ffdcc8,#52261a)}
+.sw{display:inline-block;width:min(46vw,170px);aspect-ratio:1;border-radius:50%;border:5px solid var(--line);box-shadow:0 6px 0 var(--line);vertical-align:middle}
+.pic .op{font-family:inherit;font-weight:800;color:var(--red);padding:0 4px}
+.pic .gone{position:relative;display:inline-block}.pic .gone i{font-style:normal;opacity:.3}
+.pic .gone::after{content:"✖";position:absolute;inset:0;display:grid;place-items:center;color:var(--red);font-size:.75em;font-weight:800}
+.pic .grp{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px 8px}
+.bookbtn{display:flex;align-items:center;gap:14px;width:100%;border:4px solid var(--line);border-radius:22px;background:light-dark(#fff,#2d1d0a);padding:10px 18px;box-shadow:0 6px 0 var(--line);margin-bottom:18px;text-align:left}
+.bookbtn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.bookbtn .big{font-size:46px;line-height:1}.bookbtn b{font-size:24px;display:block;line-height:1.2}.bookbtn .d{font-size:16px}
+.book{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}
+.stk{aspect-ratio:1;border:3px dashed var(--line);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:46px;line-height:1.1;background:var(--soft);padding:4px}
+.stk.got{border-style:solid;background:light-dark(#fff,#2d1d0a);box-shadow:0 4px 0 var(--line);transform:rotate(var(--r,0deg))}
+.stk.got:active{transform:scale(.94)}
+.stk.lock{font-size:32px;opacity:.45;font-weight:800}
+.stk small{font-size:13px;line-height:1.15;text-align:center;margin-top:4px;font-weight:700}
+.booktxt{margin:0 0 14px;font-size:19px}
+.newstk{display:inline-flex;align-items:center;gap:12px;background:var(--soft);border:4px solid var(--line);border-radius:20px;padding:6px 18px;margin:0 6px 14px;font-size:20px;font-weight:700;animation:pop .6s}
+.newstk span{font-size:52px;line-height:1.1}
+@media(max-width:600px){.book{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stk{font-size:36px}.stk small{font-size:12px}.bookbtn .big{font-size:38px}.bookbtn b{font-size:21px}}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.home{border:3px solid var(--line);background:var(--card);border-radius:14px;padding:4px 14px;font-size:17px;min-height:44px}
+.prog{flex:1;height:18px;border:3px solid var(--line);border-radius:99px;overflow:hidden;background:var(--soft);min-width:120px}
+.prog i{display:block;height:100%;background:var(--green);transition:width .4s}
+.stars{font-size:20px;font-weight:800;white-space:nowrap}
+.q{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:18px}
+.q .bird{width:120px;height:120px}
+.bubble{background:var(--soft);border:4px solid var(--line);border-radius:22px;padding:14px 18px;position:relative;font-size:clamp(22px,3.6vw,30px);line-height:1.25;font-weight:700}
+.bubble::before{content:"";position:absolute;left:-16px;top:36px;border:12px solid transparent;border-right-color:var(--line)}
+.say{border:3px solid var(--line);background:var(--card);border-radius:99px;font-size:16px;padding:2px 12px;margin-top:8px;min-height:40px}
+.pic{font-size:clamp(84px,18vw,140px);text-align:center;line-height:1.15;margin:4px 0 14px;user-select:none}
+.pic.count{font-size:clamp(40px,8vw,62px);display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;max-width:560px;margin-inline:auto}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.opt{border:4px solid var(--line);border-radius:20px;background:var(--card);padding:12px;font-size:clamp(24px,4.5vw,36px);font-weight:800;min-height:84px;box-shadow:0 6px 0 var(--line);line-height:1.2}
+.opt:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
+.opt.ok{background:var(--green);color:#fff;animation:pop .45s}
+.opt.no{background:var(--red);color:#fff;animation:shake .4s}
+.opt:disabled{cursor:default}
+.fb{min-height:58px;text-align:center;font-size:22px;font-weight:700;margin-top:14px}
+.next{display:block;margin:6px auto 0;border:4px solid var(--line);background:var(--blue);color:#fff;border-radius:18px;padding:8px 34px;font-size:26px;font-weight:800;box-shadow:0 6px 0 var(--line)}
+.res{text-align:center}
+.res h2{font-size:clamp(32px,6vw,50px);margin:6px 0;line-height:1.1}
+.res .big{font-size:clamp(46px,10vw,80px);letter-spacing:4px}
+.res p{font-size:21px;margin:6px 0 18px}
+.row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.foot{text-align:center;font-size:15px;margin-top:22px;opacity:.85}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:9}
+@keyframes pop{50%{transform:scale(1.08)}}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
+.bird g.b{animation:bob 2.4s ease-in-out infinite;transform-origin:60px 70px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:600px){.hello{grid-template-columns:1fr}.hello svg{width:120px;height:120px;margin:0 auto;order:-1}
+.q{grid-template-columns:70px minmax(0,1fr)}.q .bird{width:70px;height:70px}.opt{min-height:70px}header .st{font-size:15px}}
+</style>
+</head>
+<body>
+<header><h1>చిలుక బడి ఆట</h1><span class="st" id="best">⭐ 0</span></header>
+<main><div class="board" id="app">చిలుక వస్తోంది…</div>
+<p class="foot">ఆంధ్రప్రదేశ్ &amp; తెలంగాణ పిల్లల కోసం · తెలుగులో నేర్చుకుందాం, ఆడుకుందాం!</p></main>
+<canvas id="conf"></canvas>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="parrot" viewBox="0 0 120 120">
+<ellipse cx="60" cy="112" rx="34" ry="6" fill="#0003"/>
+<rect x="18" y="96" width="84" height="8" rx="4" fill="#7a4a1c"/>
+<g class="b">
+<path d="M44 96 L40 106 M52 96 L50 106 M70 96 L72 106" stroke="#e08a00" stroke-width="4" stroke-linecap="round"/>
+<path d="M60 22c-22 0-34 18-34 40 0 20 12 36 32 36 22 0 32-14 32-34 0-24-10-42-30-42z" fill="#2fb84a" stroke="#123" stroke-width="3"/>
+<path d="M78 56c10 8 14 22 6 36-8-2-16-12-16-24z" fill="#1b8a33" stroke="#123" stroke-width="3"/>
+<path d="M40 70c6 10 18 16 30 14" stroke="#9be06b" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M34 44c-14-2-22 6-20 18 4 6 12 6 18 2z" fill="#e3262f" stroke="#123" stroke-width="3"/>
+<circle cx="50" cy="40" r="9" fill="#fff" stroke="#123" stroke-width="3"/><circle cx="48" cy="40" r="4" fill="#123"/><circle cx="46.5" cy="38.5" r="1.4" fill="#fff"/>
+<path d="M30 62c4 4 10 4 14 0" stroke="#123" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M66 20c4-10 14-12 18-8-6 2-10 6-12 12" fill="#ffcc00" stroke="#123" stroke-width="2.5"/>
+</g></symbol></defs></svg>
+<script>
+{
+// ---------- data ----------
+const LETTERS=[["🐘","ఏనుగు","ఏ"],["🐄","ఆవు","ఆ"],["🐟","చేప","చ"],["🐒","కోతి","క"],["🌸","పువ్వు","ప"],["🏠","ఇల్లు","ఇ"],["🐯","పులి","ప"],["🥭","మామిడి పండు","మ"],["🦚","నెమలి","న"],["🐜","చీమ","చ"],["🐍","పాము","ప"],["🌙","చంద్రుడు","చ"],["☀️","సూర్యుడు","స"],["🐑","గొర్రె","గ"],["🐴","గుర్రం","గ"],["🦜","చిలుక","చ"],["🐸","కప్ప","క"],["🍌","అరటి పండు","అ"],["🐭","ఎలుక","ఎ"],["🐿️","ఉడుత","ఉ"],["🐪","ఒంటె","ఒ"],["🐻","ఎలుగుబంటి","ఎ"],["🌳","చెట్టు","చ"],["🦁","సింహం","స"],["🐓","కోడి","క"],["🥥","కొబ్బరి కాయ","క"],["🚌","బస్సు","బ"],["☂️","గొడుగు","గ"],["🦆","బాతు","బ"],["🐈","పిల్లి","ప"],["🐕","కుక్క","క"],["🍚","అన్నం","అ"],["🐝","తేనెటీగ","త"],["🐢","తాబేలు","త"],["🦊","నక్క","న"],["🐊","మొసలి","మ"],["🌧️","వాన","వ"],["🍃","ఆకు","ఆ"],["🦢","హంస","హ"],["🍋","నిమ్మకాయ","న"],["🥛","పాలు","ప"],["🚂","రైలు","ర"],["⭐","నక్షత్రం","న"],["🐞","లేడీబగ్ పురుగు","ల"]];
+const POOL=["అ","ఆ","ఇ","ఉ","ఎ","ఏ","ఒ","క","గ","చ","ట","త","న","ప","బ","మ","వ","స","హ","ల","ర","డ","జ"];
+const NUMS=["ఒకటి","రెండు","మూడు","నాలుగు","ఐదు","ఆరు","ఏడు","ఎనిమిది","తొమ్మిది","పది"];
+const ITEMS=["🥭","🍌","🐟","🌸","⭐","🦆","🐥","🍎","🪁","🎈"];
+// [question, answer, wrong options, fun fact]
+const STATES=[
+["తెలంగాణ రాజధాని ఏది?","హైదరాబాద్",["విజయవాడ","తిరుపతి","నెల్లూరు"],"హైదరాబాద్‌ను ముత్యాల నగరం అని కూడా అంటారు."],
+["ఆంధ్రప్రదేశ్ రాజధాని ఏది?","అమరావతి",["వరంగల్","కరీంనగర్","నిజామాబాద్"],"అమరావతి కృష్ణా నది ఒడ్డున ఉంది."],
+["చార్మినార్ ఏ నగరంలో ఉంది?","హైదరాబాద్",["విశాఖపట్నం","గుంటూరు","కర్నూలు"],"చార్మినార్‌కు నాలుగు మినార్లు ఉంటాయి."],
+["పూలతో బతుకమ్మ పండుగ ఎక్కువగా ఏ రాష్ట్రంలో జరుపుకుంటారు?","తెలంగాణ",["కేరళ","పంజాబ్","గుజరాత్"],"బతుకమ్మను తంగేడు, గునుగు పూలతో పేర్చుతారు."],
+["తెలంగాణ రాష్ట్ర పక్షి ఏది?","పాలపిట్ట",["కాకి","పావురం","నెమలి"],"దసరా రోజు పాలపిట్టను చూడటం శుభం అంటారు."],
+["ఆంధ్రప్రదేశ్ రాష్ట్ర పక్షి ఏది?","రామచిలుక",["పాలపిట్ట","గద్ద","కోకిల"],"రామచిలుక మాటలు నేర్చుకోగలదు!"],
+["తెలంగాణ రాష్ట్ర పుష్పం ఏది?","తంగేడు",["గులాబీ","కమలం","మల్లె"],"తంగేడు పూలు పసుపు రంగులో ఉంటాయి."],
+["ఆంధ్రప్రదేశ్ రాష్ట్ర పుష్పం ఏది?","మల్లె",["తంగేడు","బంతి","చామంతి"],"మల్లె పూలు చాలా మంచి వాసన వస్తాయి."],
+["ఆంధ్రప్రదేశ్ రాష్ట్ర వృక్షం ఏది?","వేప",["జమ్మి","మర్రి","తాటి"],"వేప ఆకులు ఉగాది పచ్చడిలో వేస్తారు."],
+["తెలంగాణ రాష్ట్ర వృక్షం ఏది?","జమ్మి",["వేప","మామిడి","కొబ్బరి"],"దసరా రోజు జమ్మి ఆకులు పెద్దలకు ఇస్తారు."],
+["తెలంగాణ రాష్ట్ర అవతరణ దినోత్సవం ఎప్పుడు?","జూన్ 2",["ఆగస్టు 15","జనవరి 26","నవంబర్ 14"],"తెలంగాణ 2014 జూన్ 2న కొత్త రాష్ట్రం అయింది."],
+["తెలుగు భాషా దినోత్సవం ఏ రోజు?","ఆగస్టు 29",["జూన్ 2","అక్టోబర్ 2","డిసెంబర్ 25"],"ఇది గిడుగు రామమూర్తి గారి పుట్టినరోజు."],
+["తిరుమల శ్రీ వెంకటేశ్వర స్వామి గుడి ఏ రాష్ట్రంలో ఉంది?","ఆంధ్రప్రదేశ్",["తెలంగాణ","తమిళనాడు","కర్ణాటక"],"తిరుమల ఏడు కొండల మీద ఉంది."],
+["రామప్ప గుడి ఏ రాష్ట్రంలో ఉంది?","తెలంగాణ",["ఆంధ్రప్రదేశ్","ఒడిశా","మహారాష్ట్ర"],"రామప్ప గుడి యునెస్కో ప్రపంచ వారసత్వ ప్రదేశం."],
+["అరకు లోయ ఏ రాష్ట్రంలో ఉంది?","ఆంధ్రప్రదేశ్",["తెలంగాణ","కేరళ","గోవా"],"అరకు కాఫీ చాలా ప్రసిద్ధి."],
+["కూచిపూడి నృత్యం పుట్టిన రాష్ట్రం ఏది?","ఆంధ్రప్రదేశ్",["తెలంగాణ","పంజాబ్","అస్సాం"],"కూచిపూడి కృష్ణా జిల్లాలోని ఒక ఊరి పేరు."],
+["బోనాల పండుగ ఎక్కువగా ఏ రాష్ట్రంలో జరుపుకుంటారు?","తెలంగాణ",["ఆంధ్రప్రదేశ్","బీహార్","గోవా"],"బోనాలు ఆషాఢ మాసంలో అమ్మవారికి సమర్పిస్తారు."],
+["సంక్రాంతి పండుగకు పిల్లలు ఆకాశంలో ఏమి ఎగరేస్తారు?","గాలిపటం",["బంతి","పడవ","బొంగరం"],"సంక్రాంతికి ముగ్గులు, గొబ్బెమ్మలు కూడా పెడతారు."],
+["పూతరేకులకు ప్రసిద్ధి చెందిన ఊరు ఏది?","ఆత్రేయపురం",["హైదరాబాద్","వరంగల్","అరకు"],"పూతరేకులు కాగితం లాగా పలుచగా ఉంటాయి."],
+["గోదావరి నది చివరికి ఏ సముద్రంలో కలుస్తుంది?","బంగాళాఖాతం",["అరేబియా సముద్రం","హిందూ మహాసముద్రం","ఎర్ర సముద్రం"],"గోదావరి భారతదేశంలో రెండో పొడవైన నది."],
+["తెలుగు సంవత్సరం మొదటి పండుగ ఏది?","ఉగాది",["దీపావళి","హోలీ","దసరా"],"ఉగాది పచ్చడిలో ఆరు రుచులు ఉంటాయి."],
+["విశాఖపట్నం ఏ రాష్ట్రంలో ఉంది?","ఆంధ్రప్రదేశ్",["తెలంగాణ","ఒడిశా","తమిళనాడు"],"విశాఖపట్నంలో అందమైన సముద్ర తీరం ఉంది."],
+["వేయి స్తంభాల గుడి ఏ నగరంలో ఉంది?","వరంగల్",["తిరుపతి","విజయవాడ","ఒంగోలు"],"వేయి స్తంభాల గుడిని కాకతీయ రాజులు కట్టించారు."],
+["విజయవాడలో కనకదుర్గ గుడి ఏ నది ఒడ్డున ఉంది?","కృష్ణా",["గోదావరి","గంగ","కావేరి"],"కనకదుర్గ గుడి ఇంద్రకీలాద్రి కొండ మీద ఉంది."]];
+const WORDS=[["🐄","ఆవు",["ఆవు","ఆకు","ఆట","ఆట్టు"]],["🐒","కోతి",["కోతి","కోడి","కోట","కాతి"]],["🐟","చేప",["చేప","చెప","చాప","చీప"]],["🐯","పులి",["పులి","పిల్లి","పాలు","పలి"]],["🦜","చిలుక",["చిలుక","చిలక్","చిలుకా","చేలుక"]],["🐘","ఏనుగు",["ఏనుగు","ఎనుగు","ఏనగు","ఏనుగ"]],["🐸","కప్ప",["కప్ప","కప","కప్పు","కోప్ప"]],["🌳","చెట్టు",["చెట్టు","చెట్టి","చట్టు","చెటు"]],["🏠","ఇల్లు",["ఇల్లు","ఇలు","ఈల్లు","ఇల్ల"]],["🐍","పాము",["పాము","పాలు","పము","పాప"]],["🦚","నెమలి",["నెమలి","నమలి","నెమిలి","నేమలి"]],["🌙","చంద్రుడు",["చంద్రుడు","చంద్రుదు","చందుడు","చంద్రడు"]],["🐭","ఎలుక",["ఎలుక","ఏలుక","ఎలక","ఎలుకా"]],["🥭","మామిడి",["మామిడి","మమిడి","మామిడ","మామీడి"]],["🐢","తాబేలు",["తాబేలు","తబేలు","తాబెలు","తాబేల"]],["🚂","రైలు",["రైలు","రాలు","రేలు","రైల"]]];
+// colours: [name, swatch, things of that colour]
+const COLORS=[["ఎరుపు","#e3262f",["🍎","🍅","🍓","🌶️"]],["పసుపు","#ffd21f",["🍌","🌻","🐥","🍋"]],["ఆకుపచ్చ","#2fb84a",["🍃","🥦","🐸","🥒"]],["నీలం","#1c6fe0",["💙","🐳"]],["నారింజ","#ff8a00",["🍊","🥕","🎃"]],["ఊదా","#8a3fd1",["🍇","🍆"]],["నలుపు","#151515",["🎱"]],["తెలుపు","#ffffff",["🥛","☁️"]],["గోధుమ","#7a4a1c",["🐻","🌰"]],["గులాబీ","#ff7fb0",["🐷","🌸","🦩"]]];
+// animals: [picture, question, answer, wrong options, fun fact]
+const ANIMALS=[
+["🐄","ఆవు మనకు ఏమి ఇస్తుంది?","పాలు",["తేనె","గుడ్లు","ఉన్ని"],"ఆవు పాలతో పెరుగు, వెన్న, నెయ్యి చేస్తారు."],
+["🐝","తేనెటీగ మనకు ఏమి ఇస్తుంది?","తేనె",["పాలు","ఉన్ని","గుడ్లు"],"తేనెటీగలు పూల నుండి మకరందం తెచ్చి తేనె చేస్తాయి."],
+["🐔","కోడి మనకు ఏమి ఇస్తుంది?","గుడ్లు",["తేనె","ఉన్ని","పాలు"],"కోడి గుడ్డు నుండి బుజ్జి కోడిపిల్ల వస్తుంది."],
+["🐑","గొర్రె నుండి మనకు ఏమి వస్తుంది?","ఉన్ని",["తేనె","గుడ్లు","ఈకలు"],"ఉన్నితో వెచ్చని స్వెటర్లు, కంబళ్ళు చేస్తారు."],
+["🐟","చేప ఎక్కడ ఉంటుంది?","నీటిలో",["చెట్టు మీద","గూటిలో","పుట్టలో"],"చేపలు మొప్పలతో నీటిలోనే గాలి పీల్చుకుంటాయి."],
+["🐦","పక్షి ఎక్కడ ఉంటుంది?","గూటిలో",["నీటిలో","పుట్టలో","కొట్టంలో"],"పక్షులు పుల్లలతో గూడు కట్టుకుంటాయి."],
+["🐍","పాము ఎక్కడ ఉంటుంది?","పుట్టలో",["గూటిలో","కొట్టంలో","చెట్టు కొమ్మ చివర"],"పాముకు కాళ్ళు ఉండవు, పాకుతూ వెళ్తుంది."],
+["🐃","గేదె ఎక్కడ ఉంటుంది?","కొట్టంలో",["గూటిలో","పుట్టలో","నీటి అడుగున"],"గేదెలకు బురద నీటిలో ఉండటం చాలా ఇష్టం."],
+["🦁","సింహం ఎక్కడ ఉంటుంది?","అడవిలో",["ఇంట్లో","గూటిలో","నీటిలో"],"సింహాన్ని అడవికి రాజు అంటారు."],
+["🐕","కుక్క ఎలా అరుస్తుంది?","భౌ భౌ",["మ్యావ్ మ్యావ్","కొక్కొరొకో","అంబా"],"కుక్క మనకు మంచి నేస్తం, ఇంటికి కాపలా కాస్తుంది."],
+["🐈","పిల్లి ఎలా అరుస్తుంది?","మ్యావ్ మ్యావ్",["భౌ భౌ","అంబా","కావ్ కావ్"],"పిల్లి చీకట్లో కూడా బాగా చూడగలదు."],
+["🐓","కోడిపుంజు ఎలా కూస్తుంది?","కొక్కొరొకో",["భౌ భౌ","మ్యావ్ మ్యావ్","అంబా"],"పొద్దున్నే కోడి కూతతో ఊరంతా నిద్ర లేస్తుంది."],
+["🐄","ఆవు ఎలా అరుస్తుంది?","అంబా",["మ్యావ్ మ్యావ్","కొక్కొరొకో","కావ్ కావ్"],"ఆవు దూడను పిలిచేటప్పుడు అంబా అంటుంది."],
+["","కాకి ఎలా అరుస్తుంది?","కావ్ కావ్",["భౌ భౌ","అంబా","మ్యావ్ మ్యావ్"],"కాకులు చాలా తెలివైన పక్షులు."],
+["🐘","ఏనుగు పొడవైన ముక్కును ఏమంటారు?","తొండం",["తోక","కొమ్ము","రెక్క"],"ఏనుగు తొండంతో నీళ్ళు తాగుతుంది, చెట్ల కొమ్మలు కూడా ఎత్తుతుంది."],
+["","ఏ జంతువుకు చాలా పొడవైన మెడ ఉంటుంది?","జిరాఫీ",["ఏనుగు","కుందేలు","పిల్లి"],"జిరాఫీ పొడవైన చెట్ల ఆకులు సులభంగా తింటుంది."],
+["","ఎడారిలో ఎక్కువగా కనిపించే జంతువు ఏది?","ఒంటె",["చేప","కప్ప","బాతు"],"ఒంటె చాలా రోజులు నీళ్ళు తాగకుండా ఉండగలదు."],
+["","మన దేశ జాతీయ పక్షి ఏది?","నెమలి",["కాకి","పావురం","బాతు"],"వాన వచ్చే ముందు నెమలి పురి విప్పి ఆడుతుంది."],
+["","మన దేశ జాతీయ జంతువు ఏది?","పులి",["సింహం","ఏనుగు","గుర్రం"],"పులి ఒంటి మీద చారలు ఉంటాయి."],
+["","చాలా నెమ్మదిగా నడిచే జంతువు ఏది?","తాబేలు",["గుర్రం","కుందేలు","జింక"],"తాబేలు-కుందేలు పరుగు పందెం కథ గుర్తుందా?"],
+["🐄","ఆవు ఏమి తింటుంది?","గడ్డి",["చేపలు","రాళ్ళు","ఎముకలు"],"ఆవు తిన్న గడ్డిని మళ్ళీ నెమరు వేస్తుంది."],
+["🐇","కుందేలుకు ఇష్టమైనది ఏది?","క్యారెట్",["చేప","ఎముక","రాయి"],"కుందేలు చెవులు చాలా పొడవుగా ఉంటాయి."],
+["🐒","కోతికి ఇష్టమైన పండు ఏది?","అరటి పండు",["మిరపకాయ","ఉల్లిపాయ","అల్లం"],"కోతులు చెట్ల మీద ఒక కొమ్మ నుండి ఇంకో కొమ్మకు దూకుతాయి."],
+["🕷️","సాలీడు ఏమి అల్లుతుంది?","గూడు (వల)",["బుట్ట","చాప","తాడు"],"సాలీడుకు ఎనిమిది కాళ్ళు ఉంటాయి."]];
+const WEEK=["ఆదివారం","సోమవారం","మంగళవారం","బుధవారం","గురువారం","శుక్రవారం","శనివారం"];
+const TMONTHS=["చైత్రం","వైశాఖం","జ్యేష్ఠం","ఆషాఢం","శ్రావణం","భాద్రపదం","ఆశ్వయుజం","కార్తీకం","మార్గశిరం","పుష్యం","మాఘం","ఫాల్గుణం"];
+const EMONTHS=["జనవరి","ఫిబ్రవరి","మార్చి","ఏప్రిల్","మే","జూన్","జూలై","ఆగస్టు","సెప్టెంబర్","అక్టోబర్","నవంబర్","డిసెంబర్"];
+// [question, answer, wrong options, fun fact]
+const CAL=[
+["వారానికి ఎన్ని రోజులు?","ఏడు",["ఐదు","పది","మూడు"],"ఆదివారం నుండి శనివారం వరకు ఏడు రోజులు."],
+["సంవత్సరానికి ఎన్ని నెలలు?","పన్నెండు",["పది","ఏడు","ఆరు"],"తెలుగు నెలలు కూడా పన్నెండే."],
+["తెలుగులో ఋతువులు ఎన్ని?","ఆరు",["నాలుగు","ఏడు","పన్నెండు"],"వసంత, గ్రీష్మ, వర్ష, శరత్, హేమంత, శిశిర — ఆరు ఋతువులు."],
+["తెలుగు సంవత్సరంలో మొదటి నెల ఏది?","చైత్రం",["మాఘం","కార్తీకం","శ్రావణం"],"చైత్ర మాసం మొదటి రోజే ఉగాది."],
+["ఉగాది పండుగ ఏ తెలుగు నెలలో వస్తుంది?","చైత్రం",["కార్తీకం","శ్రావణం","పుష్యం"],"ఉగాది అంటే కొత్త సంవత్సరం మొదలు."],
+["శ్రీరామ నవమి ఏ తెలుగు నెలలో వస్తుంది?","చైత్రం",["మాఘం","ఆషాఢం","కార్తీకం"],"భద్రాచలంలో సీతారాముల కళ్యాణం ఘనంగా జరుగుతుంది."],
+["వినాయక చవితి ఏ తెలుగు నెలలో వస్తుంది?","భాద్రపదం",["చైత్రం","మాఘం","వైశాఖం"],"వినాయకుడికి ఉండ్రాళ్ళు అంటే చాలా ఇష్టం."],
+["కార్తీక దీపాలు ఏ నెలలో వెలిగిస్తారు?","కార్తీకం",["చైత్రం","ఆషాఢం","జ్యేష్ఠం"],"కార్తీక పౌర్ణమికి నదుల్లో దీపాలు వదులుతారు."],
+["మొదటి ఋతువు ఏది?","వసంత ఋతువు",["వర్ష ఋతువు","శరత్ ఋతువు","హేమంత ఋతువు"],"వసంత ఋతువులో చెట్లు కొత్త చిగుళ్ళు వేస్తాయి, కోయిల కూస్తుంది."],
+["ఎండలు ఎక్కువగా ఉండే ఋతువు ఏది?","గ్రీష్మ ఋతువు",["వర్ష ఋతువు","హేమంత ఋతువు","శరత్ ఋతువు"],"గ్రీష్మంలో మామిడి పండ్లు బాగా దొరుకుతాయి."],
+["వానలు ఎక్కువగా పడే ఋతువు ఏది?","వర్ష ఋతువు",["గ్రీష్మ ఋతువు","వసంత ఋతువు","శిశిర ఋతువు"],"వానలకు చెరువులు, బావులు నిండుతాయి."],
+["మకర సంక్రాంతి ఏ ఇంగ్లీష్ నెలలో వస్తుంది?","జనవరి",["జూన్","ఆగస్టు","అక్టోబర్"],"సంక్రాంతికి భోగి మంటలు, ముగ్గులు, గాలిపటాలు!"],
+["బడులకు వేసవి సెలవులు ఎక్కువగా ఏ నెలలో ఉంటాయి?","మే",["జనవరి","ఆగస్టు","డిసెంబర్"],"వేసవి సెలవుల్లో అమ్మమ్మ ఊరికి వెళ్దామా?"],
+["మన స్వాతంత్ర్య దినోత్సవం ఎప్పుడు?","ఆగస్టు 15",["జనవరి 26","జూన్ 2","నవంబర్ 14"],"1947 ఆగస్టు 15న భారతదేశానికి స్వాతంత్ర్యం వచ్చింది."],
+["బాలల దినోత్సవం ఎప్పుడు?","నవంబర్ 14",["ఆగస్టు 15","జనవరి 26","అక్టోబర్ 2"],"ఇది చాచా నెహ్రూ గారి పుట్టినరోజు."]];
+const after=(a,i)=>a[(i+1)%a.length],before=(a,i)=>a[(i+a.length-1)%a.length];
+function calQ(){const r=Math.random();
+ if(r<.45){const [q,a,w,f]=pick(CAL);return{q,ans:a,opts:shuffle([a,...w]),fact:f,speak:a}}
+ const [list,kind,pic]=r<.7?[WEEK,"రోజు","📅"]:r<.85?[TMONTHS,"తెలుగు నెల","🌙"]:[EMONTHS,"నెల","🗓️"];
+ const i=Math.floor(Math.random()*list.length),nx=Math.random()<.6,a=nx?after(list,i):before(list,i);
+ return{q:`${list[i]} ${nx?"తర్వాత":"ముందు"} వచ్చే ${kind} ఏది?`,pic,ans:a,opts:mix(a,list.filter(x=>x!==list[i]),4),fact:nx?`${list[i]} → ${a}`:`${a} → ${list[i]}`,speak:a}}
+function mathQ(){const it=pick(ITEMS),add=Math.random()<.55;let a,b,c;
+ if(add){a=1+Math.floor(Math.random()*6);b=1+Math.floor(Math.random()*Math.min(5,10-a));c=a+b}
+ else{a=3+Math.floor(Math.random()*8);b=1+Math.floor(Math.random()*(a-1));c=a-b}
+ const g=(n,cls="")=>`<span class="grp">${Array(n).fill(cls?`<span class="${cls}"><i>${it}</i></span>`:`<span>${it}</span>`).join("")}</span>`;
+ const html=add?`${g(a)}<b class="op">+</b>${g(b)}`:`<span class="grp">${Array(a).fill(0).map((_,k)=>k<a-b?`<span>${it}</span>`:`<span class="gone"><i>${it}</i></span>`).join("")}</span>`;
+ const ans=String(c),near=[];for(let d=1;near.length<3;d++){if(c-d>=0&&near.length<3)near.push(String(c-d));if(c+d<=12&&near.length<3)near.push(String(c+d))}
+ return{q:add?`${a} + ${b} = ? కలిపితే ఎన్ని అవుతాయి?`:`${a} − ${b} = ? ${b} పోతే ఎన్ని మిగులుతాయి?`,html,ans,opts:shuffle([ans,...near]),fact:`${a} ${add?"+":"−"} ${b} = ${c} (${c?NUMS[c-1]:"సున్నా"}) 👏`,speak:c?NUMS[c-1]:"సున్నా"}}
+const MODES={
+ let:{t:"అక్షరాల ఆట",n:10,make(){const [e,w,l]=pick(LETTERS);return{q:"ఈ బొమ్మ పేరు ఏ అక్షరంతో మొదలవుతుంది?",pic:e,ans:l,opts:mix(l,POOL,4),fact:`${e} ఇది "${w}" — "${l}" తో మొదలవుతుంది.`,speak:w}}},
+ num:{t:"అంకెల ఆట",n:10,make(){const n=1+Math.floor(Math.random()*10),it=pick(ITEMS);return{q:"ఇక్కడ ఎన్ని ఉన్నాయి? లెక్కపెట్టు!",count:Array(n).fill(it),ans:NUMS[n-1],opts:mix(NUMS[n-1],NUMS,4),fact:`${n} = ${NUMS[n-1]} 👏`,speak:NUMS[n-1]}}},
+ word:{t:"పదాల ఆట",n:10,make(){const [e,w,o]=pick(WORDS);return{q:"ఈ బొమ్మకు సరైన తెలుగు పదం ఏది?",pic:e,ans:w,opts:shuffle(o.slice()),fact:`సరైన పదం: ${w}`,speak:w}}},
+ st:{t:"మన రాష్ట్రాలు",n:10,make(){const [q,a,w,f]=pick(STATES);return{q,ans:a,opts:shuffle([a,...w]),fact:f,speak:a}}},
+ col:{t:"రంగుల ఆట",n:10,make(){const [name,hex,things]=pick(COLORS),names=COLORS.map(c=>c[0]);
+  if(Math.random()<.5)return{q:"ఇది ఏ రంగు?",html:`<span class="sw" style="background:${hex}" aria-label="${name}"></span>`,ans:name,opts:mix(name,names,4),fact:`ఇది ${name} రంగు 🎨`,speak:name};
+  const e=pick(things);return{q:"ఈ బొమ్మ ఏ రంగులో ఉంది?",pic:e,ans:name,opts:mix(name,names,4),fact:`${e} ${name} రంగులో ఉంది.`,speak:name}}},
+ ani:{t:"జంతువుల ఆట",n:10,make(){const [p,q,a,w,f]=pick(ANIMALS);return{q,pic:p,ans:a,opts:shuffle([a,...w]),fact:f,speak:a}}},
+ math:{t:"లెక్కల ఆట",n:10,make:mathQ},
+ cal:{t:"వారాలు-నెలలు",n:10,make:calQ}
+};
+// ---------- helpers ----------
+const $=s=>document.querySelector(s),app=$("#app");
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mix=(ans,pool,k)=>{const o=[ans];const rest=shuffle(pool.filter(x=>x!==ans));while(o.length<k)o.push(rest[o.length-1]);return shuffle(o)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bird=(c="bird")=>`<svg class="${c}" viewBox="0 0 120 120" aria-hidden="true"><use href="#parrot"/></svg>`;
+let best={};try{best=JSON.parse(localStorage.getItem("chiluka-best")||"{}")}catch(e){}
+const saveBest=()=>{try{localStorage.setItem("chiluka-best",JSON.stringify(best))}catch(e){}};
+const total=()=>Object.values(best).reduce((a,b)=>a+b,0);
+const showBest=()=>{$("#best").textContent="⭐ మొత్తం "+total()};
+// ---------- sticker book ----------
+// Every finished game gives stars (1-3, +1 for the first game of the day). Every PER stars unlock the next sticker.
+const STICKERS=[["🦜","చిలుక"],["🐘","ఏనుగు"],["🐄","ఆవు"],["🐒","కోతి"],["🐯","పులి"],["🦚","నెమలి"],["🐟","చేప"],["🐸","కప్ప"],["🐢","తాబేలు"],["🦋","సీతాకోకచిలుక"],["🐝","తేనెటీగ"],["🐰","కుందేలు"],["🦁","సింహం"],["🐻","ఎలుగుబంటి"],["🦒","జిరాఫీ"],["🐬","డాల్ఫిన్"],["🦀","పీత"],["🐌","నత్త"],["🦆","బాతు"],["🐿️","ఉడుత"],["🌻","పొద్దుతిరుగుడు పువ్వు"],["🌸","పువ్వు"],["🥭","మామిడి పండు"],["🍌","అరటి పండు"],["🪁","గాలిపటం"],["🎈","బెలూన్"],["🚂","రైలు"],["🌈","ఇంద్రధనుస్సు"],["⭐","నక్షత్రం"],["🏆","ఛాంపియన్ కప్పు"]];
+const PER=3;
+let book={stars:0,last:"",streak:0};try{Object.assign(book,JSON.parse(localStorage.getItem("chiluka-book")||"{}"))}catch(e){}
+const saveBook=()=>{try{localStorage.setItem("chiluka-book",JSON.stringify(book))}catch(e){}};
+const dayKey=(d=new Date())=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dayKey(d)};
+const gotN=()=>Math.min(STICKERS.length,Math.floor(book.stars/PER));
+const streakNow=()=>(book.last===dayKey()||book.last===yesterday())&&book.streak>=2?book.streak:0;
+const toNext=()=>PER-book.stars%PER;
+function award(earned){let bonus=0;const before=gotN();
+ if(book.last!==dayKey()){bonus=1;book.streak=book.last===yesterday()?book.streak+1:1;book.last=dayKey()}
+ book.stars+=earned+bonus;saveBook();return{bonus,fresh:STICKERS.slice(before,gotN())}}
+// voice (works only if device has a Telugu voice)
+function say(t){try{if(window.AndroidVoice&&AndroidVoice.speak(t))return}catch(e){}try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="te-IN";u.rate=.85;const v=s.getVoices().find(v=>/^te/i.test(v.lang));if(v)u.voice=v;s.speak(u)}catch(e){}}
+// sounds
+let ac;function tone(fs,d=.12){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.18,ac.currentTime+i*d);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+i*d+d*1.6);o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*d);o.stop(ac.currentTime+i*d+d*1.8)})}catch(e){}}
+// confetti
+const cv=$("#conf"),cx=cv.getContext("2d");let parts=[],raf=0;
+function confetti(n=90){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;cv.width=innerWidth;cv.height=innerHeight;const cols=["#c8102e","#1f7a35","#1c5fb8","#ff8a00","#ffffff","#8a2be2"];
+for(let i=0;i<n;i++)parts.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.4,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,r:4+Math.random()*5,c:pick(cols),a:Math.random()*6});
+if(!raf)loop()}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.y<cv.height+20);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=.1;cx.fillStyle=p.c;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);cx.restore()});raf=parts.length?requestAnimationFrame(loop):0}
+// ---------- screens ----------
+const PRAISE=["శభాష్!","భలే!","అద్భుతం!","సూపర్!","చాలా బాగుంది!"];
+const TRY=["పర్వాలేదు, మళ్ళీ ప్రయత్నించు!","అయ్యో! దగ్గరలో ఉన్నావ్!","నేర్చుకుంటున్నాం కదా!"];
+let G=null;
+function menu(){G=null;showBest();
+ app.innerHTML=`<div class="hello"><div><h2>నమస్కారం పిల్లలూ!</h2><p>నేను చిలుక టీచర్ని. ఒక ఆట ఎంచుకో, నక్షత్రాలు గెలుచుకో!</p></div>${bird("hb")}</div>
+ <button class="bookbtn" id="book"><span class="big">📒</span><span><b>నా స్టిక్కర్ పుస్తకం · ${gotN()}/${STICKERS.length}</b><span class="d">${gotN()>=STICKERS.length?"అన్ని స్టిక్కర్లు వచ్చేశాయి! 🏆":`ఇంకా ${toNext()} ⭐ గెలిస్తే కొత్త స్టిక్కర్!`}${streakNow()?` · 🔥 వరుసగా ${streakNow()} రోజులు`:""}</span></span></button>
+ <div class="modes">
+ <button class="mode m1" data-m="let"><span class="big">అ ఆ</span><b>అక్షరాల ఆట</b><span class="d">బొమ్మ చూసి మొదటి అక్షరం చెప్పు</span><small>${stars("let")}</small></button>
+ <button class="mode m2" data-m="num"><span class="big">1 2 3</span><b>అంకెల ఆట</b><span class="d">లెక్కపెట్టి తెలుగులో సంఖ్య చెప్పు</span><small>${stars("num")}</small></button>
+ <button class="mode m4" data-m="word"><span class="big">పదం</span><b>పదాల ఆట</b><span class="d">సరిగ్గా రాసిన పదం ఎంచుకో</span><small>${stars("word")}</small></button>
+ <button class="mode m3" data-m="st"><span class="big">ఆం · తె</span><b>మన రాష్ట్రాలు</b><span class="d">ఆంధ్రప్రదేశ్, తెలంగాణ గురించి క్విజ్</span><small>${stars("st")}</small></button>
+ <button class="mode m5" data-m="col"><span class="big">🎨</span><b>రంగుల ఆట</b><span class="d">రంగు చూసి తెలుగులో పేరు చెప్పు</span><small>${stars("col")}</small></button>
+ <button class="mode m6" data-m="ani"><span class="big">🐘🐄</span><b>జంతువుల ఆట</b><span class="d">ఎక్కడ ఉంటాయి, ఎలా అరుస్తాయి?</span><small>${stars("ani")}</small></button>
+ <button class="mode m7" data-m="math"><span class="big">2+3</span><b>లెక్కల ఆట</b><span class="d">బొమ్మలతో కూడికలు, తీసివేతలు</span><small>${stars("math")}</small></button>
+ <button class="mode m8" data-m="cal"><span class="big">📅</span><b>వారాలు-నెలలు</b><span class="d">రోజులు, తెలుగు నెలలు, ఋతువులు</span><small>${stars("cal")}</small></button>
+ </div>`;
+ app.querySelectorAll(".mode").forEach(b=>b.onclick=()=>{tone([523,659]);start(b.dataset.m)});
+ $("#book").onclick=()=>{tone([523,659]);bookView()}}
+function bookView(){G={book:true};const n=gotN(),all=STICKERS.length,st=streakNow();
+ app.innerHTML=`<div class="bar"><button class="home" id="home">← ఆటలు</button><div class="prog"><i style="width:${n/all*100}%"></i></div><span class="stars">📒 ${n}/${all}</span></div>
+ <h2 style="margin:0 0 4px;font-size:clamp(26px,5vw,38px);line-height:1.15">నా స్టిక్కర్ పుస్తకం</h2>
+ <p class="booktxt">${n>=all?"అన్ని స్టిక్కర్లు సేకరించావు! నువ్వు ఛాంపియన్‌వి 🏆":`ఆట ఆడి నక్షత్రాలు గెలుచుకో. ఇంకా <b>${toNext()} ⭐</b> గెలిస్తే కొత్త స్టిక్కర్ వస్తుంది!`}${st?` 🔥 వరుసగా ${st} రోజులు ఆడావు!`:" రోజూ ఆడితే మొదటి ఆటకు +1 ⭐ బహుమతి!"}${n?" స్టిక్కర్ నొక్కితే పేరు వినిపిస్తుంది.":""}</p>
+ <div class="book">${STICKERS.map(([e,w],i)=>i<n?`<button class="stk got" style="--r:${i*37%9-4}deg" data-w="${esc(w)}">${e}<small>${esc(w)}</small></button>`:`<div class="stk lock" aria-label="ఇంకా రాలేదు">?</div>`).join("")}</div>`;
+ $("#home").onclick=menu;
+ app.querySelectorAll(".stk.got").forEach(b=>b.onclick=()=>{tone([660,880],.1);say(b.dataset.w)})}
+const stars=m=>best[m]?`అత్యధిక స్కోరు: ${best[m]} / ${MODES[m].n} ⭐`:"ఇంకా ఆడలేదు";
+function start(m){G={m,i:0,score:0,seen:new Set()};ask()}
+function ask(){const M=MODES[G.m];let Q,tries=0;do{Q=M.make();tries++}while(G.seen.has(Q.q+Q.ans+(Q.pic||""))&&tries<30);G.seen.add(Q.q+Q.ans+(Q.pic||""));G.Q=Q;G.done=false;
+ const pic=Q.html?`<div class="pic count">${Q.html}</div>`:Q.count?`<div class="pic count" aria-label="${Q.count.length}">${Q.count.map(x=>`<span>${x}</span>`).join("")}</div>`:Q.pic?`<div class="pic">${Q.pic}</div>`:"";
+ app.innerHTML=`<div class="bar"><button class="home" id="home">← ఆటలు</button><div class="prog"><i style="width:${G.i/M.n*100}%"></i></div><span class="stars">⭐ ${G.score} · ${G.i+1}/${M.n}</span></div>
+ <div class="q">${bird()}<div class="bubble">${esc(Q.q)}<br><button class="say" id="say">🔊 వినండి</button></div></div>
+ ${pic}<div class="opts">${Q.opts.map(o=>`<button class="opt">${esc(o)}</button>`).join("")}</div><div class="fb" id="fb" aria-live="polite"></div>`;
+ $("#home").onclick=menu;$("#say").onclick=()=>say(Q.q);
+ app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(b))}
+function answer(b){if(G.done)return;const Q=G.Q,ok=b.textContent===Q.ans,fb=$("#fb");
+ if(ok){G.done=true;G.score++;b.classList.add("ok");tone([523,659,784,1047],.09);confetti(40);say(Q.speak);
+  app.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+  fb.innerHTML=`<div>✅ ${pick(PRAISE)} ${esc(Q.fact)}</div><button class="next" id="nx">తరువాత →</button>`;$("#nx").onclick=nextQ;$("#nx").focus()}
+ else{b.classList.add("no");b.disabled=true;tone([220,180],.15);
+  // second wrong try shows the answer, no point
+  if(app.querySelectorAll(".opt.no").length>=2){G.done=true;app.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.textContent===Q.ans)x.classList.add("ok")});
+   fb.innerHTML=`<div>సరైన జవాబు: <b>${esc(Q.ans)}</b> — ${esc(Q.fact)}</div><button class="next" id="nx">తరువాత →</button>`;$("#nx").onclick=nextQ;$("#nx").focus()}
+  else fb.textContent=pick(TRY)+" ఇంకోసారి చూడు."}}
+function nextQ(){G.i++;if(G.i>=MODES[G.m].n)return result();ask()}
+function result(){const M=MODES[G.m],s=G.score,n=M.n,newBest=s>(best[G.m]||0);if(newBest){best[G.m]=s;saveBest()}showBest();
+ const st=s>=9?"⭐⭐⭐":s>=6?"⭐⭐":s>=3?"⭐":"🌱";
+ const msg=s>=9?"నువ్వు ఛాంపియన్‌వి!":s>=6?"చాలా బాగా ఆడావు!":s>=3?"బాగుంది, ఇంకా నేర్చుకుందాం!":"మళ్ళీ ఆడితే ఇంకా బాగా వస్తుంది!";
+ const earned=s>=9?3:s>=6?2:1,A=award(earned);
+ const gain=`<p>+${earned} ⭐ ${s<3?"ఆడినందుకు":"గెలిచావు"}${A.bonus?` · 🌞 ఈరోజు మొదటి ఆట: +1 ⭐ బహుమతి${book.streak>=2?` · 🔥 వరుసగా ${book.streak} రోజులు`:""}`:""}</p>`;
+ const fresh=A.fresh.length?`<div>${A.fresh.map(([e,w])=>`<div class="newstk"><span>${e}</span>కొత్త స్టిక్కర్: ${esc(w)}!</div>`).join("")}</div>`
+  :gotN()<STICKERS.length?`<p>ఇంకా ${toNext()} ⭐ గెలిస్తే కొత్త స్టిక్కర్ వస్తుంది!</p>`:"";
+ app.innerHTML=`<div class="res">${bird()}<h2>${msg}</h2><div class="big">${st}</div><p>${M.t}: ${n} లో <b>${s}</b> సరైనవి${newBest?" · కొత్త రికార్డు! 🎉":""}</p>${gain}${fresh}
+ <div class="row"><button class="next" id="again">మళ్ళీ ఆడు</button><button class="next" id="back" style="background:var(--green)">వేరే ఆట</button><button class="next" id="bk" style="background:var(--red)">📒 స్టిక్కర్ పుస్తకం</button></div></div>`;
+ if(s>=6||A.fresh.length){confetti(160);tone([523,659,784,1047,784,1047],.12)}say(A.fresh.length?"కొత్త స్టిక్కర్ "+A.fresh[A.fresh.length-1][1]:msg);
+ $("#again").onclick=()=>start(G.m);$("#back").onclick=menu;$("#bk").onclick=bookView}
+window.appBack=()=>{if(!G)return false;menu();return true};
+// the Android app asks this before switching to a newly downloaded version (only on the menu / sticker book)
+window.appIdle=()=>!G||!!G.book;
+// #play-let, #play-num, #play-word, #play-st, #play-col, #play-ani, #play-math, #play-cal open that game straight away
+const hm=/^#play-(let|num|word|st|col|ani|math|cal)$/.exec(location.hash);
+if(hm){showBest();start(hm[1])}else if(location.hash==="#book"){showBest();bookView()}else menu();
+}
+</script>
+</body>
+</html>
